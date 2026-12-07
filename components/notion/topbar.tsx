@@ -95,7 +95,9 @@ export function Topbar({ page }: { page?: PageSummary }) {
 
       {livePage && (
         <div className="flex shrink-0 items-center gap-1">
-          <span className="hidden px-2 text-xs text-muted-foreground md:inline">{statusText}</span>
+          <span suppressHydrationWarning className="hidden px-2 text-xs text-muted-foreground md:inline">
+            {statusText}
+          </span>
           <button
             type="button"
             onClick={handleShare}

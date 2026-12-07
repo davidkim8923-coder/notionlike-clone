@@ -123,7 +123,7 @@ export function PageMenu({
         <DropdownMenuSeparator className="my-1 bg-border" />
         <div className="flex flex-col gap-0.5 px-2 py-1.5 text-xs leading-relaxed text-faint">
           <span>최종 편집자: {page.editedBy}</span>
-          <span>{formatRelativeTime(page.updatedAt)}</span>
+          <span suppressHydrationWarning>{formatRelativeTime(page.updatedAt)}</span>
         </div>
       </DropdownMenuContent>
     </DropdownMenu>

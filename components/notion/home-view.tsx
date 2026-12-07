@@ -1,20 +1,37 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Clock, FileText, Plus } from 'lucide-react'
 import { formatRelativeTime, pageTitle } from '@/lib/pages'
 import { useWorkspace } from './app-shell'
 
-function getGreeting() {
-  const hour = new Date().getHours()
+function getGreetingByHour(hour: number) {
   if (hour < 12) return '좋은 아침이에요'
   if (hour < 18) return '좋은 오후예요'
   return '좋은 저녁이에요'
 }
 
+function getKstGreeting() {
+  const kstHour =
+    Number(
+      new Intl.DateTimeFormat('en-US', {
+        hour: 'numeric',
+        hour12: false,
+        timeZone: 'Asia/Seoul',
+      }).format(new Date()),
+    ) % 24
+  return getGreetingByHour(kstHour)
+}
+
 export function HomeView() {
   const { user, pages, createNewPage, isCreatingPage } = useWorkspace()
+  const [greeting, setGreeting] = useState(getKstGreeting)
+
+  useEffect(() => {
+    setGreeting(getGreetingByHour(new Date().getHours()))
+  }, [])
 
   const recent = [...pages]
     .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
@@ -22,8 +39,11 @@ export function HomeView() {
 
   return (
     <div className="mx-auto w-full max-w-[900px] px-6 pt-16 pb-24 md:px-24">
-      <h1 className="text-center text-3xl font-bold text-balance text-foreground">
-        {getGreeting()}, {user.name}님
+      <h1
+        suppressHydrationWarning
+        className="text-center text-3xl font-bold text-balance text-foreground"
+      >
+        {greeting}, {user.name}님
       </h1>
 
       <section aria-labelledby="recent-heading" className="mt-12">
@@ -52,7 +72,9 @@ export function HomeView() {
                     <span className="flex size-4 items-center justify-center rounded-full bg-secondary text-[9px] font-medium text-muted-foreground">
                       {page.editedBy.slice(0, 1)}
                     </span>
-                    <span className="truncate">{formatRelativeTime(page.updatedAt)}</span>
+                    <span suppressHydrationWarning className="truncate">
+                      {formatRelativeTime(page.updatedAt)}
+                    </span>
                   </span>
                 </div>
               </Link>

@@ -99,5 +99,5 @@ export function formatRelativeTime(isoDate: string): string {
   if (diffDay < 7) return `${diffDay}일 전`
   const diffWeek = Math.floor(diffDay / 7)
   if (diffWeek < 5) return `${diffWeek}주 전`
-  return new Date(isoDate).toLocaleDateString('ko-KR')
+  return new Date(isoDate).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' })
 }
